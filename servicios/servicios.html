@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Clínica Bienestar</title>
+    <link rel="stylesheet" href="servicios.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navegación -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1><a href="../index/index.html">Clínica Bienestar</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index/index.html" class="nav-link">Inicio</a></li>
+                    <li class="nav-item-gated" id="navServicios" style="display: none;">
+                        <a href="servicios.html" class="nav-link active">Servicios</a>
+                    </li>
+                    <li class="nav-item-gated" id="navEquipo" style="display: none;">
+                        <a href="../equipo/equipo.html" class="nav-link">Equipo</a>
+                    </li>
+                    <li><a href="../contacto/contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+                <div class="auth-container" id="authContainer">
+                    <button class="auth-button login-btn" id="loginBtn">Iniciar Sesión</button>
+                    <button class="auth-button logout-btn" id="logoutBtn" style="display: none;">Cerrar Sesión</button>
+                    <span class="user-welcome" id="userWelcome" style="display: none;"></span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section - Servicios -->
+    <section class="contact-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Nuestros Servicios</h1>
+            <p class="hero-subtitle">Atención integral para tu salud y bienestar</p>
+        </div>
+    </section>
+
+    <!-- Servicios de Enfermería -->
+    <section class="services-section enfermeria-section">
+        <div class="container">
+            <div class="intro-content">
+                <h2 class="section-title">Cuidamos de tu salud con profesionalidad</h2>
+                <p class="intro-text">
+                    En Clínica Bienestar ofrecemos una amplia gama de servicios sanitarios especializados 
+                    en enfermería y podología. Nuestro equipo de profesionales cualificados te brinda 
+                    la atención personalizada que necesitas con los más altos estándares de calidad.
+                </p>
+            </div>
+            <!-- SELECTOR DE CATEGORÍAS (SIN CARRUSEL) -->
+            <div class="services-wrapper">
+                <div class="category-selector-simple">
+                    <button class="category-tab active" data-category="enfermeria">
+                        <span class="tab-icon">🩺</span>
+                        <span class="tab-text">Enfermería</span>
+                    </button>
+                    <button class="category-tab" data-category="podologia">
+                        <span class="tab-icon">👣</span>
+                        <span class="tab-text">Podología</span>
+                    </button>
+                </div>
+
+                <!-- GRID DE SERVICIOS (SE MUESTRAN TODOS) -->
+                <div class="services-grid-all" id="servicesGrid">
+                    <!-- Los servicios se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- BOTÓN CTA -->
+            <div class="services-cta">
+                <button class="reserve-submit-btn medical-submit" id="consultaBtn" onclick="irAConsultaConDatos()">
+                    <span class="button-icon">📅</span>
+                    Solicitar Cita Ahora
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Modal de Cita -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Solicitar Cita</h2>
+            <form class="appointment-form" id="appointmentForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="fecha">Fecha preferida</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+                <div class="form-group">
+                    <label>Selecciona categoría</label>
+                    <div class="category-buttons">
+                        <button type="button" class="category-btn active" data-category="enfermeria">
+                            🩺 Enfermería
+                        </button>
+                        <button type="button" class="category-btn" data-category="podologia">
+                            👣 Podología
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="servicio">Servicio</label>
+                    <select id="servicio" name="servicio" required>
+                        <option value="">Selecciona un servicio</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje (opcional)</label>
+                    <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+                </div>
+                <button type="submit" class="submit-button">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Clínica Bienestar</h3>
+                    <p>Tu salud es nuestra prioridad</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📞 +34 900 123 456</p>
+                    <p>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="deb7b0b8b19ebdb2b7b0b7bdbfbcb7bbb0bbadaabfacf0bbad">[email&#160;protected]</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horario</h4>
+                    <p>Lunes - Viernes: 8:00 - 20:00</p>
+                    <p>Sábados: 9:00 - 14:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clínica Bienestar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../auth.js" defer></script>
+    <script src="servicios.js" defer></script>
+    
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Clínica Bienestar</title>
+    <link rel="stylesheet" href="contacto.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navegación -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1><a href="../index/index.html">Clínica Bienestar</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index/index.html" class="nav-link ">Inicio</a></li>
+                    
+                    <li class="nav-item-gated" id="navServicios" style="display: none;">
+                        <a href="../servicios/servicios.html" class="nav-link">Servicios</a>
+                    </li>
+                    
+                    <li class="nav-item-gated" id="navEquipo" style="display: none;">
+                        <a href="../equipo/equipo.html" class="nav-link">Equipo</a>
+                    </li>
+                    
+                    <li><a href="contacto.html" class="nav-link active">Contacto</a></li>
+                </ul>
+                <div class="auth-container" id="authContainer">
+                    <button class="auth-button login-btn" id="loginBtn">Iniciar Sesión</button>
+                    <button class="auth-button logout-btn" id="logoutBtn" style="display: none;">Cerrar Sesión</button>
+                    <span class="user-welcome" id="userWelcome" style="display: none;"></span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     <!-- Modal de Autenticación -->
+    <div class="modal modal-auth" id="authModal" style="display:none;">
+        <div class="modal-content modal-auth-content">
+            <span class="close-modal" id="closeAuthModal">&times;</span>
+            
+            <!-- Formulario de Login -->
+            <div class="auth-form-container" id="loginFormContainer">
+                <h2>Iniciar Sesión</h2>
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="submit-button">Ingresar</button>
+                </form>
+                <p class="auth-toggle-text">
+                    ¿No tienes cuenta? <a href="#" id="toggleToRegister" class="auth-link">Regístrate aquí</a>
+                </p>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div class="auth-form-container" id="registerFormContainer" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <form class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Nombre completo</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" name="password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword2">Confirmar contraseña</label>
+                        <input type="password" id="registerPassword2" name="password2" required minlength="6">
+                    </div>
+                    <button type="submit" class="submit-button">Registrarse</button>
+                </form>
+                <p class="auth-toggle-text">
+                    ¿Ya tienes cuenta? <a href="#" id="toggleToLogin" class="auth-link">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Contacto Hero -->
+    <section class="contact-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">CONTACTO</h1>
+            <p class="hero-subtitle">En Clínica Bienestar estamos para ayudarte. No dudes en contactarnos. Tu consulta es importante para nosotros.</p>
+        </div>
+    </section>
+
+    <!-- Sección Principal de Contacto -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <!-- Columna izquierda: Mapa e información -->
+                <div class="contact-left">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3025.2454838765!2d-0.3654!3d39.4699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604f53a4f5f5f5%3A0x0!2zMznCsCAyNicyMi4yIk4gMMrCsDIxJzU3LjEiVw!5e0!3m2!1ses!2ses!4v1640000000000" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <div>
+                                <h4>Dirección</h4>
+                                <p>Carrer de Campoamor, 13<br>46021 Valencia, España</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📞</span>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p><a href="tel:+34963149344">963 14 93 44</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">💬</span>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p><a href="https://wa.me/34661892308" target="_blank">661 89 23 08</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📧</span>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:info@clinicabienestar.com">info@clinicabienestar.com</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🕐</span>
+                            <div>
+                                <h4>Horario</h4>
+                                <p>Lunes - Viernes: 8:00 - 20:00<br>Sábados: 9:00 - 14:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Formulario -->
+                <div class="contact-right">
+                    <h2>Formulario de contacto</h2>
+                    <p class="form-intro">Si desea enviar alguna sugerencia o pregunta, puede realizarlo desde esta página. Rellene los campos del formulario y pulse sobre el botón Enviar.</p>
+
+                    <form class="contact-form" id="contactForm">
+                        <!-- Datos obligatorios -->
+                        <div class="form-section">
+                            <h4 class="section-title">Datos obligatorios</h4>
+                            <div class="form-group">
+                                <label for="contactApellidos">(*) Apellidos</label>
+                                <input type="text" id="contactApellidos" name="apellidos" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactNombre">(*) Nombre</label>
+                                <input type="text" id="contactNombre" name="nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">(*) E-mail</label>
+                                <input type="email" id="contactEmail" name="email" required>
+                            </div>
+                        </div>
+
+                        <!-- Otros datos -->
+                        <div class="form-section">
+                            <h4 class="section-title">Otros datos</h4>
+                            <div class="form-group">
+                                <label for="contactDomicilio">Domicilio</label>
+                                <input type="text" id="contactDomicilio" name="domicilio">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contactPoblacion">Población</label>
+                                    <input type="text" id="contactPoblacion" name="poblacion">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactCP">C.P.</label>
+                                    <input type="text" id="contactCP" name="cp">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactProvincia">Provincia</label>
+                                <input type="text" id="contactProvincia" name="provincia">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPais">País</label>
+                                <select id="contactPais" name="pais">
+                                    <option value="españa">ESPAÑA</option>
+                                    <option value="portugal">PORTUGAL</option>
+                                    <option value="francia">FRANCIA</option>
+                                    <option value="italia">ITALIA</option>
+                                    <option value="alemania">ALEMANIA</option>
+                                    <option value="otro">OTRO</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactTelefono">Teléfono</label>
+                                <input type="tel" id="contactTelefono" name="telefono">
+                            </div>
+                        </div>
+
+                        <!-- Mensaje -->
+                        <div class="form-section">
+                            <h4 class="section-title">Escriba aquí su mensaje</h4>
+                            <div class="form-group">
+                                <label for="contactAsunto">(*) Asunto</label>
+                                <input type="text" id="contactAsunto" name="asunto" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMensaje">(*) Mensaje</label>
+                                <textarea id="contactMensaje" name="mensaje" rows="5" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Privacidad -->
+                        <div class="form-section privacy-section">
+                            <div class="privacy-checkbox">
+                                <input type="checkbox" id="privacyCheck" name="privacy" required>
+                                <label for="privacyCheck">He leído y acepto la Política de privacidad y condiciones de uso y declaro ser mayor de 16 años *</label>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="form-buttons">
+                            <button type="reset" class="btn-reset">Restablecer</button>
+                            <button type="submit" class="btn-submit">Enviar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Clínica Bienestar</h3>
+                    <p>Tu salud es nuestra prioridad</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📞 +34 963 14 93 44</p>
+                    <p>📧 info@clinicabienestar.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horario</h4>
+                    <p>Lunes - Viernes: 8:00 - 20:00</p>
+                    <p>Sábados: 9:00 - 14:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clínica Bienestar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="../auth.js" ></script>
+    <script src="contacto.js" ></script>
+</body>
+</html>

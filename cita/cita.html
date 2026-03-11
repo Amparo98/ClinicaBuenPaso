@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Cita - Clínica Bienestar</title>
+    <link rel="stylesheet" href="../index/styles.css">
+    <link rel="stylesheet" href="cita.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navegación -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1><a href="../index/index.html">Clínica Bienestar</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index/index.html" class="nav-link ">Inicio</a></li>
+                    
+                    <li class="nav-item-gated" id="navServicios" style="display: none;">
+                        <a href="../servicios/servicios.html" class="nav-link">Servicios</a>
+                    </li>
+                    
+                    <li class="nav-item-gated" id="navEquipo" style="display: none;">
+                        <a href="../equipo/equipo.html" class="nav-link active">Equipo</a>
+                    </li>
+                    
+                    <li><a href="../contacto/contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+                <div class="auth-container" id="authContainer">
+                    <button class="auth-button logout-btn" id="logoutBtn" style="display: none;">Cerrar Sesión</button>
+                    <span class="user-welcome" id="userWelcome" style="display: none;"></span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PÁGINA DE SOLICITUD DE CITA -->
+    <main class="cita-page">
+        <div class="cita-container">
+            <div class="cita-header">
+                <h1>Solicitar Cita</h1>
+                <p>Rellena el formulario para agendar tu consulta</p>
+            </div>
+
+            <!-- FORMULARIO -->
+            <div class="cita-form-card">
+                <form id="formSolicitudCita" class="form-cita">
+                    
+                    <!-- PASO 1: SELECCIONAR SERVICIO -->
+                    <div class="form-paso">
+                        <div class="paso-header">
+                            <span class="paso-numero">1</span>
+                            <h3>Selecciona Servicio</h3>
+                        </div>
+                        <div class="servicios-grid">
+                            <label class="servicio-option">
+                                <input type="radio" name="servicio" value="podologia" required>
+                                <span class="servicio-content">
+                                    <span class="servicio-icon">🦶</span>
+                                    <span class="servicio-text">
+                                        <strong>Podología</strong>
+                                        <small>Cuidado de pies</small>
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="servicio-option">
+                                <input type="radio" name="servicio" value="enfermeria">
+                                <span class="servicio-content">
+                                    <span class="servicio-icon">⚕️</span>
+                                    <span class="servicio-text">
+                                        <strong>Enfermería</strong>
+                                        <small>Cuidados de enfermería</small>
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="servicio-option">
+                                <input type="radio" name="servicio" value="podologia-enfermeria">
+                                <span class="servicio-content">
+                                    <span class="servicio-icon">🦶⚕️</span>
+                                    <span class="servicio-text">
+                                        <strong>Podología + Enfermería</strong>
+                                        <small>Ambos servicios</small>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- PASO 1B: SELECCIONAR ESPECIALIDAD -->
+                    <div class="form-paso" id="paso-servicio-especifico" style="display: none;">
+                        <div class="paso-header">
+                            <span class="paso-numero">1B</span>
+                            <h3>Selecciona Especialidad</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="servicioEspecificoSelect">¿Qué especialidad necesitas? *</label>
+                            <select id="servicioEspecificoSelect" name="servicio-especifico" required>
+                                <option value="">Selecciona una especialidad...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2: SELECCIONAR ESPECIALISTA -->
+                    <div class="form-paso">
+                        <div class="paso-header">
+                            <span class="paso-numero">2</span>
+                            <h3>Elige Especialista</h3>
+                        </div>
+                        <div class="especialistas-list" id="especialistasList">
+                            <p class="texto-selecciona">Selecciona un servicio primero</p>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: DATOS PERSONALES -->
+                    <div class="form-paso">
+                        <div class="paso-header">
+                            <span class="paso-numero">3</span>
+                            <h3>Tus Datos</h3>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre Completo *</label>
+                                <input type="text" id="nombre" name="nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefono">Teléfono *</label>
+                                <input type="tel" id="telefono" name="telefono" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fecha">Fecha Preferida *</label>
+                                <input type="date" id="fecha" name="fecha" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 4: DESCRIPCIÓN DE LA CONSULTA -->
+                    <div class="form-paso">
+                        <div class="paso-header">
+                            <span class="paso-numero">4</span>
+                            <h3>Tu Consulta</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="consulta">Describe tu consulta médica *</label>
+                            <textarea id="consulta" name="consulta" rows="5" placeholder="Explica brevemente el motivo de tu consulta..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- PASO 5: FOTO OPCIONAL -->
+                    <div class="form-paso">
+                        <div class="paso-header">
+                            <span class="paso-numero">5</span>
+                            <h3>Adjuntar Foto (Opcional)</h3>
+                        </div>
+                        <div class="upload-foto">
+                            <input type="file" id="foto" name="foto" accept="image/*" class="foto-input">
+                            <label for="foto" class="foto-label">
+                                <div class="foto-icon">📸</div>
+                                <p>Haz clic o arrastra una imagen</p>
+                                <small>Máximo 5MB - Formatos: JPG, PNG, GIF</small>
+                            </label>
+                            <div class="foto-preview" id="fotoPreview" style="display: none;">
+                                <img id="fotoImg" src="" alt="Preview">
+                                <button type="button" class="btn-quitar-foto" id="btnQuitarFoto">✕</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTÓN ENVIAR -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-solicitar">📅 Solicitar Cita</button>
+                    </div>
+                </form>
+
+                <!-- MENSAJE DE ÉXITO -->
+                <div class="success-container" id="successContainer" style="display: none;">
+                    <div class="success-box">
+                        <div class="success-icon">✅</div>
+                        <h2>¡Cita Solicitada Exitosamente!</h2>
+                        <p>Tu solicitud ha sido registrada. Te contactaremos pronto para confirmar.</p>
+                        <div class="success-details">
+                            <p><strong>Número de solicitud:</strong> <span id="numeroSolicitud"></span></p>
+                            <p><strong>Especialista:</strong> <span id="especialistaConfirm"></span></p>
+                            <p><strong>Fecha solicitada:</strong> <span id="fechaConfirm"></span></p>
+                        </div>
+                        <button type="button" class="btn-volver" id="btnVolver">← Volver a Inicio</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL DE FICHA DEL ESPECIALISTA -->
+    <div class="modal-ficha" id="modalFicha">
+        <div class="modal-overlay" id="modalFichaOverlay"></div>
+        <div class="ficha-card">
+            <button class="btn-cerrar-ficha" id="btnCerrarFicha">×</button>
+            <div class="ficha-wrapper">
+                <div class="ficha-imagen">
+                    <div class="imagen-placeholder" id="fichaImagen">👨‍⚕️</div>
+                </div>
+                <div class="ficha-contenido">
+                    <h2 id="fichaNameFull">Dr. Especialista</h2>
+                    <p class="ficha-especialidad" id="fichaEspecialidadFull">Especialidad</p>
+                    <div class="ficha-info">
+                        <div class="info-item">
+                            <span class="info-label">Experiencia:</span>
+                            <span class="info-value" id="fichaExpFull">15 años</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Pacientes:</span>
+                            <span class="info-value" id="fichaPatientsFull">500+</span>
+                        </div>
+                    </div>
+                    <div class="ficha-bio">
+                        <h4>Sobre el especialista</h4>
+                        <p id="fichaBioFull">Descripción...</p>
+                    </div>
+                    <button type="button" class="btn-cerrar-modal" id="btnCerrarModalFicha">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Clínica Bienestar. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../auth.js" defer></script>
+    <script src="cita.js" defer></script>
+</body>
+</html>

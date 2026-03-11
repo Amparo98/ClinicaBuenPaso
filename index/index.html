@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Bienestar - Consultas Médicas 24/7 Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navegación -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1><a href="index.html">Clínica Bienestar</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link active">Inicio</a></li>
+                    <li class="nav-item-gated" id="navServicios" style="display: none;">
+                        <a href="../servicios/servicios.html" class="nav-link">Servicios</a>
+                    </li>
+                    <li class="nav-item-gated" id="navEquipo" style="display: none;">
+                        <a href="../equipo/equipo.html" class="nav-link">Equipo</a>
+                    </li>
+                    <li><a href="../contacto/contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+                <div class="auth-container" id="authContainer">
+                    <button class="auth-button login-btn" id="loginBtn">Iniciar Sesión</button>
+                    <button class="auth-button logout-btn" id="logoutBtn" style="display: none;">Cerrar Sesión</button>
+                    <span class="user-welcome" id="userWelcome" style="display: none;"></span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal de Autenticación -->
+    <div class="modal modal-auth" id="authModal">
+        <div class="modal-content modal-auth-content">
+            <span class="close-modal" id="closeAuthModal">&times;</span>
+            
+            <!-- Formulario de Login -->
+            <div class="auth-form-container" id="loginFormContainer">
+                <h2>Iniciar Sesión</h2>
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="submit-button">Ingresar</button>
+                </form>
+                <p class="auth-toggle-text">
+                    ¿No tienes cuenta? <a href="#" id="toggleToRegister" class="auth-link">Regístrate aquí</a>
+                </p>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div class="auth-form-container" id="registerFormContainer" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <form class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Nombre completo</label>
+                        <input type="text" id="registerName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword" name="password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword2">Confirmar contraseña</label>
+                        <input type="password" id="registerPassword2" name="password2" required minlength="6">
+                    </div>
+                    <button type="submit" class="submit-button">Registrarse</button>
+                </form>
+                <p class="auth-toggle-text">
+                    ¿Ya tienes cuenta? <a href="#" id="toggleToLogin" class="auth-link">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección Hero / Inicio -->
+    <!--
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-wrapper">
+
+            <div class="hero-left">
+                <h2 class="hero-title">Clínica Bienestar</h2>
+                <p class="hero-subtitle">Cuidamos tu salud y bienestar con profesionalidad, cercanía y confianza.</p>
+            </div>
+
+            <div class="hero-right">
+                <div class="reserve-card">
+                <div class="reserve-header">
+                    <h2>Reserva tu cita</h2>
+                </div>
+
+                <button class="cita-online-btn" id="citaOnlineBtn">CITA ONLINE</button>
+
+                <p class="reserve-subtitle">Te llamamos sin compromiso</p>
+
+                <form class="reserve-form" id="reserveForm">
+                    <div class="reserve-step" id="step1">
+                    <div class="clinica-selector">
+                        <div class="clinica-input-wrapper">
+                        <input type="text" id="clinicaSelect" name="clinica" placeholder="Escoge tu clínica más cercana" readonly class="clinica-input">
+                        <span class="clinica-arrow">▼</span>
+                        </div>
+                        <div class="clinica-dropdown" id="clinicaDropdown">
+                        <div class="clinica-option" data-full="Alcobendas C/ Marqués de Valdavia, 97">Alcobendas C/ Marqués de Valdavia, 97</div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="reserve-step" id="step2" style="display:none;">
+                    <div class="form-group">
+                        <input type="text" id="reserveNombre" name="nombre" placeholder="Nombre y apellidos" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="reserveTelefono" name="telefono" placeholder="Teléfono" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="reserveEmail" name="email" placeholder="Correo electrónico" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="reserveDireccion" name="direccion" placeholder="Clínica seleccionada" readonly required>
+                    </div>
+                    </div>
+
+                    <button type="submit" class="reserve-submit-btn" id="reserveSubmitBtn">TE LLAMAMOS</button>
+                </form>
+
+                <button class="clinica-back-btn" id="clinicaBackBtn" style="display:none;">← Cambiar clínica</button>
+                </div>
+            </div>
+
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>↓</span>
+        </div>
+    </section>
+    -->
+
+    <section id="inicio" class="hero hero-medical">
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-wrapper hero-medical-wrapper">
+                
+                <!-- Left: Content -->
+                <div class="hero-left medical-left">
+                    <div class="hero-badge">
+                        <span class="badge-icon">🕐</span>
+                        <span class="badge-text">Disponible 24/7</span>
+                    </div>
+                    
+                    <h1 class="hero-title medical-title">
+                        Consultas Médicas<br>
+                        <span class="highlight-blue">Online Instantáneas</span>
+                    </h1>
+                    
+                    <p class="hero-subtitle medical-subtitle">
+                        Conecta con médicos especialistas en segundos. Recibe diagnósticos personalizados, recetas y seguimiento continuo desde casa.
+                    </p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Respuesta en minutos</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Médicos certificados 24h</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Sin cita previa</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Prescripción digital</span>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Center: Stats -->
+                <div class="hero-center medical-stats">
+                    <div class="stat-card stat-card-primary">
+                        <div class="stat-number">95%</div>
+                        <p class="stat-label">Satisfacción<br>del paciente</p>
+                    </div>
+                    
+                    <div class="stat-card stat-card-secondary">
+                        <div class="stat-number">+50k</div>
+                        <p class="stat-label">Consultas<br>resueltas</p>
+                    </div>
+                    
+                    <div class="stat-card stat-card-tertiary">
+                        <div class="stat-number">2 min</div>
+                        <p class="stat-label">Tiempo promedio<br>de respuesta</p>
+                    </div>
+                    
+                    <div class="consultation-preview">
+                        <div class="preview-header">
+                            <span class="preview-title">Ejemplo de Consulta</span>
+                            <span class="preview-time">Hace 2 min</span>
+                        </div>
+                        <div class="preview-content">
+                            <p class="preview-question">Tengo fiebre y dolor de garganta</p>
+                            <p class="preview-answer">
+                                <strong>Dr. García:</strong> Podría ser faringitis. Te recomiendo descanso, líquidos y paracetamol cada 8h...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Card -->
+                <!-- Right: Card - NO LOGUEADO -->
+                <div class="hero-right" id="heroRightNotLogged">
+                    <div class="reserve-card">
+                        <div class="reserve-header">
+                            <h2>Reserva tu cita</h2>
+                        </div>
+
+                        <button class="cita-online-btn" id="citaOnlineBtn">CITA ONLINE</button>
+
+                        <p class="reserve-subtitle">Te llamamos sin compromiso</p>
+
+                        <form class="reserve-form" id="reserveForm">
+                            <div class="reserve-step" id="step1">
+                                <div class="clinica-selector">
+                                    <div class="clinica-input-wrapper">
+                                        <input type="text" id="clinicaSelect" name="clinica" placeholder="Escoge tu clínica más cercana" readonly class="clinica-input">
+                                        <span class="clinica-arrow">▼</span>
+                                    </div>
+                                    <div class="clinica-dropdown" id="clinicaDropdown">
+                                        <div class="clinica-option" data-full="Alcobendas C/ Marqués de Valdavia, 97">Alcobendas C/ Marqués de Valdavia, 97</div>
+                                        <div class="clinica-option" data-full="Madrid Centro - Calle Principal, 123">Madrid Centro - Calle Principal, 123</div>
+                                        <div class="clinica-option" data-full="Las Rozas - Avenida Europa, 456">Las Rozas - Avenida Europa, 456</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="reserve-step" id="step2" style="display:none;">
+                                <div class="form-group">
+                                    <input type="text" id="reserveNombre" name="nombre" placeholder="Nombre y apellidos" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" id="reserveTelefono" name="telefono" placeholder="Teléfono" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="reserveEmail" name="email" placeholder="Correo electrónico" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="reserveDireccion" name="direccion" placeholder="Clínica seleccionada" readonly required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="reserve-submit-btn" id="reserveSubmitBtn">TE LLAMAMOS</button>
+                        </form>
+
+                        <button class="clinica-back-btn" id="clinicaBackBtn" style="display:none;">← Cambiar clínica</button>
+                    </div>
+                </div>
+
+                <!-- Right: Card - LOGUEADO -->
+                <div class="hero-right medical-card-right" id="heroRightLogged" style="display: none;">
+                    <div class="reserve-card medical-reserve-card">
+                        <div class="medical-card-icon">💙</div>
+                        
+                        <h2 class="medical-card-title">Inicia tu consulta</h2>
+                        
+                        <p class="medical-card-subtitle">En 3 pasos sencillos</p>
+                        
+                        <div class="medical-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <p class="step-text">Describe tu síntoma</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <p class="step-text">Envía fotos si es necesario</p>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <p class="step-text">Recibe diagnóstico</p>
+                            </div>
+                        </div>
+                        
+                        <button class="reserve-submit-btn medical-submit" id="consultaBtn" onclick="irAConsultaConDatos()">
+                            <span class="btn-icon">→</span>
+                            Consultar Ahora
+                        </button>
+                        <p class="medical-card-footer">Médicos disponibles ahora</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Características -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir Clínica Buen Paso?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Atención Personalizada</h3>
+                    <p>Cada consulta es única. Nuestros médicos dedican tiempo a entender tu situación.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>Médicos Certificados</h3>
+                    <p>Profesionales con años de experiencia y certificación oficial.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacidad Garantizada</h3>
+                    <p>Tus datos médicos están protegidos con encriptación de nivel hospitalario.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Acceso Total</h3>
+                    <p>Consulta desde tu móvil, tablet o computadora cuando lo necesites.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios (Restringida) -->
+    <section id="servicios" class="services" style="display: none;">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Medicina General</h3>
+                    <p>Atención médica integral para toda la familia.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Pediatría</h3>
+                    <p>Especializada en la salud de los más pequeños.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Cardiología</h3>
+                    <p>Cuidamos la salud de tu corazón.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Dermatología</h3>
+                    <p>Tratamientos para la salud de tu piel.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Traumatología</h3>
+                    <p>Expertos en lesiones y rehabilitación.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Odontología</h3>
+                    <p>Sonrisas saludables y radiantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Videos de la Clínica -->
+    <section class="clinic-videos">
+        <div class="container">
+            <div class="section-label">DESCUBRE SANTÉ</div>
+            <h2 class="section-title">Videos de la Clínica</h2>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <span class="play-button">▶</span>
+                        <span class="video-label">VIDEO</span>
+                    </div>
+                    <p class="video-title">Observ diagnóstico avanzado</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <span class="play-button">▶</span>
+                        <span class="video-label">VIDEO</span>
+                    </div>
+                    <p class="video-title">Cómo mejorar tu piel</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <span class="play-button">▶</span>
+                        <span class="video-label">VIDEO</span>
+                    </div>
+                    <p class="video-title">¿En qué consiste el tratamiento?</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <span class="play-button">▶</span>
+                        <span class="video-label">VIDEO</span>
+                    </div>
+                    <p class="video-title">Beauty coach consulta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Preguntas Frecuentes -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Es obligatoria la consulta médica antes de un tratamiento?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sí, en nuestras clínicas es obligatorio realizar una consulta médica previa para cualquier tratamiento. Esto garantiza tu seguridad y que recibas el tratamiento más adecuado para ti.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿En qué se diferencia la consulta médica de la consulta estética?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>La consulta médica evalúa tu salud integral, mientras que la consulta estética se enfoca en mejorar la apariencia física con procedimientos estéticos certificados.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Qué tratamientos puede recomendar e indicar el médico?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>El médico puede recomendar una amplia variedad de tratamientos estéticos y médicos según tu necesidad, incluyendo tratamientos con láser, rellenos, botox, peeling químico y más.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Puedo tratarme el mismo día?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sí, si el médico lo considera apropiado después de la evaluación, puedes recibir el tratamiento el mismo día de tu consulta inicial.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Cuánto dura la consulta?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>La consulta médica inicial generalmente dura entre 30-45 minutos, dependiendo de la complejidad de tu caso y los tratamientos a evaluar.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Emitís recetas o indicaciones médicas?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sí, emitimos recetas y indicaciones médicas digitales que puedes llevar a cualquier farmacia o seguir en casa según las recomendaciones.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>¿Se pueden combinar tratamientos?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sí, muchos tratamientos pueden combinarse para obtener resultados óptimos. El médico te recomendará la mejor combinación para tu caso específico.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialists-section">
+        <div class="container">
+            <div class="section-label">NUESTRO EQUIPO</div>
+            <h2 class="section-title">Especialistas para tu Salud</h2>
+            <div class="specialists-grid">
+                <div class="specialist-card" data-specialist="dr-Angel">
+                    <div class="specialist-image">
+                        <img src="../images/Angel.png" alt="Ángel Punzón Sánchez" class="team-photo-img">
+                    </div>
+                    <h4>Ángel Punzón Sánchez</h4>
+                    <p>DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA</p>
+                </div>
+                
+                <div class="specialist-card" data-specialist="dra-esperanza">
+                    <div class="specialist-image">
+                        <img src="../images/Esperanza.png" alt="Dra. Esperanza Delgado Ruiz" class="team-photo-img">
+                    </div>
+                    <h4>Dra. Esperanza Delgado Ruiz</h4>
+                    <p>DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA</p>
+                </div>
+
+                <div class="specialist-card" data-specialist="dra-luciaG">
+                    <div class="specialist-image">
+                        <img src="../images/LuciaG.png" alt="Dra. Lucía González Moraleda" class="team-photo-img">
+                    </div>
+                    <h4>Dra. Lucía González Moraleda</h4>
+                    <p>DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA</p>
+                </div>
+
+                <div class="specialist-card" data-specialist="dra-luciaT">
+                    <div class="specialist-image">
+                        <img src="../images/LuciaT.png" alt="Dra. Lucia de todos los santos Gallardo Fernández" class="team-photo-img">
+                    </div>
+                    <h4>Dra. Lucia de todos los santos Gallardo Fernández</h4>
+                    <p>DOBLE GRADO EN ENFERMERÍA</p>
+                </div>
+
+                <div class="specialist-card" data-specialist="dra-mariaS">
+                    <div class="specialist-image">
+                        <img src="../images/Maria.png" alt="Dra. María Sarabia Ruiz" class="team-photo-img">
+                    </div>
+                    <h4>Dra. María Sarabia Ruiz</h4>
+                    <p>DOBLE GRADO EN ENFERMERÍA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Especialista -->
+    <div class="modal specialist-modal" id="specialistModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content specialist-modal-content">
+            <button class="close-modal" id="closeSpecialist">×</button>
+            
+            <div class="specialist-modal-wrapper">
+                <!-- Izquierda: Imagen -->
+                <div class="specialist-video-side">
+                    <div class="video-placeholder" id="videoPlaceholder">
+                        <div class="video-frame">
+                            <img id="specialistImageA" alt="Especialista">                        
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Derecha: Info -->
+                <div class="specialist-info-side">
+                    <div class="specialist-tabs">
+                        FOTO
+                    </div>
+
+                    <div class="specialist-details">
+                        <h2 id="specialistName">Dr. Especialista</h2>
+                        <p class="specialist-title" id="specialistTitle">Especialidad</p>
+                        
+                        <div class="specialist-description" id="specialistDescription">
+                            <p>Descripción del especialista</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Sección de Equipo (Restringida) 
+    <section id="equipo" class="team" style="display: none;">
+        <div class="container">
+            <h2>Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">🧑🏻‍⚕️</div>
+                    <h3>Dr. Ángel Punzón</h3>
+                    <p>Doble grado en enfermería y podología</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩🏼‍⚕️</div>
+                    <h3>Dra. Esperanza Delgado</h3>
+                    <p>Doble grado en enfermería y podología </p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩🏻‍⚕️</div>
+                    <h3>Dra. Lucía González</h3>
+                    <p>Grado en fisioterapia </p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩🏻‍⚕️</div>
+                    <h3>Dra. Lucía Gallardo </h3>
+                    <p>Grado en psicología </p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩🏻‍⚕️</div>
+                    <h3>Dra. María Sarabia </h3>
+                    <p>Grado en enfermería </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+    <!-- Sección de Testimonios/Reseñas -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2>Lo que Dicen Nuestros Pacientes</h2>
+            <p class="testimonials-subtitle">Miles de pacientes satisfechos confían en nosotros</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Excelente atención. Los médicos se toman su tiempo para explicar todo. Me siento muy segura en manos del equipo de Clínica Bienestar."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍🦰</div>
+                        <div class="author-info">
+                            <h4>María García</h4>
+                            <p>Paciente desde 2022</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Los horarios flexibles fueron perfectos para mi trabajo. Pude conseguir cita un fin de semana sin problemas. Muy recomendado."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍💼</div>
+                        <div class="author-info">
+                            <h4>Carlos López</h4>
+                            <p>Paciente desde 2021</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"El trato es increíble. Se note que realmente les importa la salud del paciente. Instalaciones modernas y limpias. No tengo palabras de agradecimiento."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👵</div>
+                        <div class="author-info">
+                            <h4>Rosa Martínez</h4>
+                            <p>Paciente desde 2020</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Después de años visitando otros centros, por fin encontré un lugar donde me entienden. Muy profesionales y con un toque humano que es difícil de encontrar."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨</div>
+                        <div class="author-info">
+                            <h4>Juan Rodríguez</h4>
+                            <p>Paciente desde 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Mi familia entera viene aquí. Los doctores son expertos y el personal de recepción siempre está sonriendo. Que clínica tan buena!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍👩‍👧</div>
+                        <div class="author-info">
+                            <h4>Pedro Sánchez</h4>
+                            <p>Paciente desde 2019</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Privacidad, profesionalismo y calidez humana. Es lo que buscaba en una clínica. Totalmente satisfecha con mi experiencia."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍⚕️</div>
+                        <div class="author-info">
+                            <h4>Laura González</h4>
+                            <p>Paciente desde 2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Modal de Cita -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Solicitar Cita</h2>
+            <form class="appointment-form" id="appointmentForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="fecha">Fecha preferida</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+                <div class="form-group">
+                    <label for="especialidad">Especialidad</label>
+                    <select id="especialidad" name="especialidad" required>
+                        <option value="">Selecciona una especialidad</option>
+                        <option value="medicina-general">Medicina General</option>
+                        <option value="pediatria">Pediatría</option>
+                        <option value="cardiologia">Cardiología</option>
+                        <option value="dermatologia">Dermatología</option>
+                        <option value="traumatologia">Traumatología</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje (opcional)</label>
+                    <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+                </div>
+                <button type="submit" class="submit-button">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Clínica Bienestar</h3>
+                    <p>Tu salud es nuestra prioridad</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📞 +34 900 123 456</p>
+                    <p>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2b42454d446b4847424542484a49424e454e585f4a59054e58">[email&#160;protected]</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horario</h4>
+                    <p>Lunes - Viernes: 8:00 - 20:00</p>
+                    <p>Sábados: 9:00 - 14:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clínica Bienestar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+
+        </footer>
+
+    <!-- JS -->
+    <script src="../auth.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

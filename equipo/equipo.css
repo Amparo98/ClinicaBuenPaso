@@ -1,0 +1,1189 @@
+/* ========== ESTILOS ESPECÍFICOS PARA PÁGINA DE EQUIPO ========== */
+
+/* ==================== RESET Y ESTILOS BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Nueva paleta de colores pastel */
+    --primary-blue: #0E7490;
+    --primary-blue-light: #0891B2;
+    --primary-orange: #FF6B35;
+    --primary-green: #51CF66;
+    --pastel-sky: #CFE8F6;
+    --pastel-mint: #DFF5E1;
+    --white: #FFFFFF;
+    --text-dark: #2C3E50;
+    --text-light: #6C757D;
+    --error: #FF6B6B;
+    --success: #51CF66;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    background-color: var(--white);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==================== HEADER Y NAVEGACIÓN ==================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px var(--shadow);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 20px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.logo h1 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    flex: 1;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-blue);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-blue);
+}
+
+/* Container de Autenticación */
+.auth-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-button {
+    padding: 10px 20px;
+    border: 2px solid var(--primary-blue);
+    background: var(--white);
+    color: var(--primary-blue);
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.auth-button:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.logout-btn {
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.logout-btn:hover {
+    background: var(--error);
+    color: var(--white);
+}
+
+.user-welcome {
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-dark);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+
+/* Hero de página interna */
+.contact-hero {
+    height: 50vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+    overflow: hidden;
+    margin-top: 70px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1), transparent 60%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeInDown 1s ease;
+    letter-spacing: 2px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 300;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 1s ease 0.2s;
+    animation-fill-mode: both;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sección Sobre Nosotros */
+.about-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.about-intro {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-lavender));
+    border-radius: 2px;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* Sección del Equipo */
+.team-section {
+    padding: 80px 0;
+    background: var(--light-gray);
+}
+
+.team-section .section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.team-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 40px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.team-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px var(--shadow);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: row;
+    border: 1px solid #e0e0e0;
+}
+
+.team-card:hover {
+    box-shadow: 0 5px 20px var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Alternar posición de foto: izquierda-derecha */
+.team-card-reverse {
+    flex-direction: row-reverse;
+}
+
+.team-photo {
+    width: 220px;              /* ancho fijo de la columna foto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.photo-placeholder {
+    width: 140px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.team-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.team-card:hover .photo-placeholder {
+    transform: scale(1.05);
+}
+
+.photo-icon {
+    font-size: 5rem;
+}
+
+/* Información del miembro */
+.team-info {
+    padding: 30px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.member-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.member-title {
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.member-specialization {
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.member-specialty-tag {
+    display: inline-block;
+    background: #17A2B8;
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.member-hospital {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #17A2B8;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hospital-icon {
+    font-size: 1.2rem;
+}
+
+/* Botones de las tarjetas */
+.card-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-ver-ficha,
+.btn-pedir-cita {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-ver-ficha {
+    background: var(--white);
+    color: var(--text-dark);
+    border: 2px solid #e0e0e0;
+}
+
+.btn-ver-ficha:hover {
+    background: var(--light-gray);
+    border-color: var(--text-light);
+}
+
+.btn-pedir-cita {
+    background: #9C1F31;
+    color: white;
+}
+
+.btn-pedir-cita:hover {
+    background: #7d1927;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(156, 31, 49, 0.3);
+}
+
+/* Sección de Valores */
+.values-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+
+
+/* ========== MODALES ========== */
+
+.modal{
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+    overflow-y: auto;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+.modal-content{
+    background: var(--white);
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    position: relative;
+    animation: slideDown 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.modal-content h2 {
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+/* Modal Ver Ficha */
+.modal-ficha {
+    max-width: 700px;
+}
+
+.ficha-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--light-gray);
+    margin-bottom: 30px;
+}
+
+.ficha-photo {
+    flex-shrink: 0;
+}
+
+.photo-placeholder-small {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #F8F9FA 0%, #F0F0F0 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.photo-icon-small {
+    font-size: 3.5rem;
+}
+
+.ficha-header-info {
+    flex: 1;
+}
+
+.ficha-header-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.ficha-title {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.ficha-specialty-tag {
+    display: inline-block;
+    background: #17A2B8;
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.btn-pedir-cita-ficha {
+    background: #9C1F31;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-pedir-cita-ficha:hover {
+    background: #7d1927;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(156, 31, 49, 0.3);
+}
+
+.ficha-body h3 {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.ficha-section {
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    background: var(--white);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.section-header:hover {
+    background: var(--light-gray);
+}
+
+.section-icon {
+    font-size: 1.5rem;
+}
+
+.section-title {
+    flex: 1;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+.toggle-icon {
+    color: var(--text-light);
+    transition: transform 0.3s ease;
+}
+
+.section-header.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.section-content {
+    padding: 20px;
+    background: var(--light-gray);
+    display: none;
+}
+
+.section-content.active {
+    display: block;
+}
+
+.experience-item,
+.formation-item {
+    margin-bottom: 20px;
+}
+
+.experience-item:last-child,
+.formation-item:last-child {
+    margin-bottom: 0;
+}
+
+.experience-item h4,
+.formation-item h4 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.experience-title {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+    font-weight: 500;
+}
+
+.experience-date {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.formation-institution {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 3px;
+}
+
+/* Pestañas de búsqueda en modal de cita */
+.search-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    font-family: 'Poppins', sans-serif;
+}
+
+.tab-btn:hover {
+    color: var(--text-dark);
+}
+
+.tab-btn.active {
+    color: #17A2B8;
+    border-bottom-color: #17A2B8;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Sección de Valores */
+.values-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.values-section .section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.value-card {
+    background: var(--light-gray);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pastel-blue);
+    background: var(--white);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.value-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.value-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.value-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Sección CTA */
+.cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--pastel-lavender) 0%, var(--pastel-blue) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="white" opacity="0.1"/></svg>');
+    background-size: 150px 150px;
+    opacity: 0.3;
+}
+
+.cta-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-content h2 {
+    font-size: 2.5rem;
+    color: var(--white);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.cta-content p {
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* Responsive para página de equipo */
+@media (max-width: 1024px) {
+    .team-photo {
+        min-width: 200px;
+        padding: 25px;
+    }
+    
+    .photo-placeholder {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .photo-icon {
+        font-size: 4.5rem;
+    }
+    
+    .team-info {
+        padding: 25px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .page-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .about-text {
+        font-size: 1rem;
+        text-align: left;
+    }
+
+    .team-card,
+    .team-card-reverse {
+        flex-direction: column;
+    }
+    
+    .team-photo {
+        min-width: 100%;
+        padding: 30px;
+    }
+    
+    .photo-placeholder {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .photo-icon {
+        font-size: 4.5rem;
+    }
+    
+    .team-info {
+        padding: 25px 20px;
+    }
+    
+    .member-name {
+        font-size: 1.3rem;
+    }
+    
+    .card-buttons {
+        flex-direction: row;
+        gap: 10px;
+    }
+    
+    .btn-ver-ficha,
+    .btn-pedir-cita {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cta-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .cta-content p {
+        font-size: 1rem;
+    }
+    
+    /* Modal de ficha responsive */
+    .ficha-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .photo-placeholder-small {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .photo-icon-small {
+        font-size: 3rem;
+    }
+    
+    .modal-content {
+        margin: 5% 20px;
+        padding: 30px 20px;
+    }
+    
+    /* Pestañas responsive */
+    .search-tabs {
+        overflow-x: auto;
+    }
+    
+    .tab-btn {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-hero {
+        height: 40vh;
+        min-height: 300px;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .team-photo {
+        padding: 25px;
+    }
+    
+    .photo-placeholder {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .photo-icon {
+        font-size: 4rem;
+    }
+
+    .member-name {
+        font-size: 1.2rem;
+    }
+    
+    .member-title,
+    .member-specialization {
+        font-size: 0.8rem;
+    }
+    
+    .member-specialty-tag {
+        font-size: 0.75rem;
+        padding: 3px 12px;
+    }
+
+    .team-info {
+        padding: 20px 15px;
+    }
+    
+    .card-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn-ver-ficha,
+    .btn-pedir-cita {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .cta-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .modal-content {
+        margin: 10% 15px;
+        padding: 25px 15px;
+    }
+    
+    .ficha-header-info h2 {
+        font-size: 1.3rem;
+    }
+    
+    .section-header {
+        padding: 15px;
+    }
+    
+    .section-title {
+        font-size: 0.9rem;
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.team-card {
+    animation: fadeInUp 0.6s ease;
+}
+
+.value-card {
+    animation: fadeInUp 0.6s ease;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background: linear-gradient(135deg, var(--pastel-sky), var(--pastel-mint));
+    color: var(--text-dark);
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.footer-section p {
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== SECCIONES RESTRINGIDAS ==================== */
+.gated-section {
+    animation: fadeIn 0.5s ease;
+}
+
+.access-denied {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--text-light);
+}
+
+.access-denied h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+/* ==================== FORMULARIOS ==================== */
+.appointment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--pastel-sky);
+    box-shadow: 0 0 0 3px rgba(207, 232, 246, 0.3);
+}
+
+.form-group input.error,
+.form-group select.error {
+    border-color: var(--error);
+}
+
+.form-group input.error:focus,
+.form-group select.error:focus {
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+}
+
+.submit-button {
+    background: linear-gradient(135deg, var(--pastel-sky), var(--pastel-mint));
+    color: var(--text-dark);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

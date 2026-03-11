@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Equipo - Clínica Bienestar</title>
+    <!--<link rel="stylesheet" href="/index/styles.css">-->
+    <link rel="stylesheet" href="equipo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navegación -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1><a href="../index/index.html">Clínica Bienestar</a></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index/index.html" class="nav-link ">Inicio</a></li>
+                    
+                    <li class="nav-item-gated" id="navServicios" style="display: none;">
+                        <a href="../servicios/servicios.html" class="nav-link">Servicios</a>
+                    </li>
+                    
+                    <li class="nav-item-gated" id="navEquipo" style="display: none;">
+                        <a href="equipo.html" class="nav-link active">Equipo</a>
+                    </li>
+                    
+                    <li><a href="../contacto/contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+                <div class="auth-container" id="authContainer">
+                    <button class="auth-button logout-btn" id="logoutBtn" style="display: none;">Cerrar Sesión</button>
+                    <span class="user-welcome" id="userWelcome" style="display: none;"></span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section - Equipo -->
+     <section class="contact-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Nuestro Equipo Profesional</h1>
+            <p class="hero-subtitle">Especialistas comprometidos con tu salud y bienestar</p>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <!-- 
+    <section class="about-section">
+        <div class="container">
+            <div class="about-intro">
+                <h2 class="section-title">Sobre Nosotros</h2>
+                <p class="about-text">
+                    Somos un equipo sanitario cualificado con experiencia en el cuidado integral del paciente, 
+                    especializados en tratamientos de enfermería y podología avanzada. Nuestro compromiso es 
+                    ofrecerte la mejor atención médica con profesionalidad, cercanía y confianza.
+                </p>
+                <p class="about-text">
+                    Cada miembro de nuestro equipo cuenta con una sólida formación académica y años de experiencia 
+                    práctica, manteniéndose constantemente actualizado en las últimas técnicas y tratamientos para 
+                    garantizar la mejor calidad asistencial.
+                </p>
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- Sección del Equipo -->
+    <section class="team-section">
+        <div class="container">
+            <!--<h2 class="section-title">Conoce a Nuestros Profesionales</h2>-->
+            
+            <div class="team-grid">
+                <!-- Miembro 1 -->
+                <div class="team-card" data-member="1">
+                    <div class="team-photo">
+                        <div class="photo-placeholder">
+                            <img src="../images/Angel.png" alt="Ángel Punzón Sánchez" class="team-photo-img">
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="member-name">Ángel Punzón Sánchez</h3>
+                        <div class="member-title">DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA</div>
+                        <div class="member-specialization">MÁSTER EN GESTIÓN Y DIRECCIÓN DE CENTROS SANITARIOS</div>
+                        <div class="member-specialty-tag">Podología + Enfermería</div>
+                        
+                        <div class="member-hospital">
+                            <span class="hospital-icon">🏥</span>
+                            <span>Clínica Buen Paso</span>
+                        </div>
+                        
+                        <div class="card-buttons">
+                            <button class="btn-ver-ficha" onclick="verFicha(1)">Ver ficha</button>
+                            <button class="btn-pedir-cita" 
+                                    onclick="irAFormularioCita('Ángel Punzón Sánchez', 'Clínica Buen Paso', 'podologia-enfermeria')">
+                                Pedir cita
+                            </button>                     
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Miembro 2 -->
+                <div class="team-card team-card-reverse" data-member="2">
+                    <div class="team-photo">
+                        <div class="photo-placeholder">
+                            <img src="../images/Esperanza.png" alt="Esperanza Delgado Ruiz" class="team-photo-img">
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="member-name">Dra. Esperanza Delgado Ruiz</h3>
+                        <div class="member-title">DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA</div>
+                        <div class="member-specialization">MÁSTER EN ATENCIÓN AL PACIENTE CRÓNICO Y EDUCACIÓN PARA LA SALUD</div>
+                        <div class="member-specialty-tag">Podología + Enfermería</div>
+                        
+                        <div class="member-hospital">
+                            <span class="hospital-icon">🏥</span>
+                            <span>Clínica Buen Paso</span>
+                        </div>
+                        
+                        <div class="card-buttons">
+                            <button class="btn-ver-ficha" onclick="verFicha(2)">Ver ficha</button>
+                            <button class="btn-pedir-cita" 
+                                    onclick="irAFormularioCita('Dra. Esperanza Delgado Ruiz', 'Clínica Buen Paso', 'podologia-enfermeria')">
+                                Pedir cita
+                            </button>                     
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Miembro 3 -->
+                <div class="team-card" data-member="3">
+                    <div class="team-photo">
+                        <div class="photo-placeholder">
+                            <img src="../images/LuciaG.png" alt="Lucía González Moraleda" class="team-photo-img">
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="member-name">Dra. Lucía González Moraleda</h3>
+                        <div class="member-title">DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA</div>
+                        <div class="member-specialization">GRADO EN FISIOTERAPIA</div>
+                        <div class="member-specialization">MÁSTER EN PODOLOGÍA DEPORTIVA Y REHABILITACIÓN</div>
+                        <div class="member-specialty-tag">Podología + Enfermería</div>
+                        
+                        <div class="member-hospital">
+                            <span class="hospital-icon">🏥</span>
+                            <span>Clínica Buen Paso</span>
+                        </div>
+                        
+                        <div class="card-buttons">
+                            <button class="btn-ver-ficha" onclick="verFicha(3)">Ver ficha</button>
+                            <button class="btn-pedir-cita" onclick="irAFormularioCita('Dra. Lucía González Moraleda', 'Clínica Buen Paso', 'podologia-enfermeria')">
+                                Pedir cita
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Miembro 4 -->
+                <div class="team-card team-card-reverse" data-member="4">
+                    <div class="team-photo">
+                        <div class="photo-placeholder">
+                            <img src="../images/LuciaT.png" alt="Lucia de todos los santos Gallardo Fernández" class="team-photo-img">
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="member-name">Dra. Lucia de todos los santos Gallardo Fernández</h3>
+                        <div class="member-title">GRADO EN ENFERMERÍA</div>
+                        <div class="member-specialization">GRADO EN PSICOLOGÍA </div>
+                        <div class="member-specialization">MÁSTER EN PSICOLOGÍA GENERAL SANITARIA</div>
+                        <div class="member-specialty-tag">Enfermería + Psicología</div>
+                        
+                        <div class="member-hospital">
+                            <span class="hospital-icon">🏥</span>
+                            <span>Clínica Bienestar</span>
+                        </div>
+                        
+                        <div class="card-buttons">
+                            <button class="btn-ver-ficha" onclick="verFicha(4)">Ver ficha</button>
+                            <button class="btn-pedir-cita" onclick="irAFormularioCita('Dra. Lucia de todos los santos Gallardo Fernández', 'Clínica Bienestar', 'enfermeria')">
+                                Pedir cita
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Miembro 5 -->
+                <div class="team-card" data-member="5">
+                    <div class="team-photo">
+                        <div class="photo-placeholder">
+                            <img src="../images/Maria.png" alt="María Sarabia Ruiz" class="team-photo-img">
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="member-name">Dra. María Sarabia Ruiz</h3>
+                        <div class="member-title">GRADO EN ENFERMERÍA</div>
+                        <div class="member-specialization">TÉCNICO SUPERIOR EN NUTRICIÓN HUMANA Y DIETÉTICA</div>
+                        <div class="member-specialty-tag">Enfermería + Nutrición</div>
+                        
+                        <div class="member-hospital">
+                            <span class="hospital-icon">🏥</span>
+                            <span>Clínica Bienestar</span>
+                        </div>
+                        
+                        <div class="card-buttons">
+                            <button class="btn-ver-ficha" onclick="verFicha(5)">Ver ficha</button>
+                            <button class="btn-pedir-cita" onclick="irAFormularioCita('Dra. María Sarabia Ruiz', 'Clínica Bienestar', 'enfermeria')">
+                                Pedir cita
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Valores -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Valores</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>Compromiso</h3>
+                    <p>Dedicación absoluta al cuidado y bienestar de cada paciente</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Confianza</h3>
+                    <p>Construimos relaciones duraderas basadas en la transparencia</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⭐</div>
+                    <h3>Excelencia</h3>
+                    <p>Formación continua y aplicación de las mejores prácticas</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Cercanía</h3>
+                    <p>Trato humano y personalizado en cada consulta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Ver Ficha -->
+    <div class="modal" id="fichaModal">
+        <div class="modal-content modal-ficha">
+            <span class="close-modal" id="closeFichaModal">&times;</span>
+            
+            <div class="ficha-header">
+                <div class="ficha-photo">
+                    <div class="photo-placeholder-small">
+                        <span class="photo-icon-small" id="fichaPhotoIcon">👩‍⚕️</span>
+                    </div>
+                </div>
+                <div class="ficha-header-info">
+                    <h2 id="fichaNombre">Nombre del Profesional</h2>
+                    <div class="ficha-title" id="fichaTitulo">Título Profesional</div>
+                    <div class="ficha-specialty-tag" id="fichaEspecialidad">Especialidad</div>
+                    <button class="btn-pedir-cita-ficha" onclick="abrirModalCitaDesdeFicha()">Pedir cita</button>
+                </div>
+            </div>
+            
+            <div class="ficha-body">
+                <h3>Datos del profesional</h3>
+                
+                <div class="ficha-section">
+                    <div class="section-header" onclick="toggleSection('experiencia')">
+                        <span class="section-icon">🏥</span>
+                        <span class="section-title">Experiencia profesional</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="experiencia">
+                        <div class="experience-item">
+                            <h4>Clínica Bienestar Madrid</h4>
+                            <p class="experience-title" id="fichaExperienciaTitulo">ESPECIALISTA</p>
+                            <p class="experience-date">Enero 2023 - Actualidad</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ficha-section">
+                    <div class="section-header" onclick="toggleSection('formacion')">
+                        <span class="section-icon">🎓</span>
+                        <span class="section-title">Formación y títulos</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="section-content" id="formacion">
+                        <div class="formation-item">
+                            <h4>Otra titulación</h4>
+                            <p id="fichaFormacion1">Máster en especialidad</p>
+                            <p class="formation-institution">Universidad</p>
+                        </div>
+                        <div class="formation-item">
+                            <h4>Otra titulación</h4>
+                            <p id="fichaFormacion2">Formación Postgrado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Clínica Bienestar</h3>
+                    <p>Tu salud es nuestra prioridad</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📞 +34 900 123 456</p>
+                    <p>📧 info@clinicabienestar.es</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horario</h4>
+                    <p>Lunes - Viernes: 8:00 - 20:00</p>
+                    <p>Sábados: 9:00 - 14:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clínica Bienestar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../auth.js" defer></script>
+    <script src="equipo.js" defer></script>
+    
+</body>
+</html>
