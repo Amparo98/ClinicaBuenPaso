@@ -106,7 +106,7 @@ function irAConsultaConDatos() {
 function _handleLogout() {
     if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
         window.authManager.logout();
-        window.location.href = '../index/index.html';
+        window.location.href = '../index.html';
     }
 }
 
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!window.authManager?.isLoggedIn()) {
         alert('Debes iniciar sesión para acceder a esta página');
-        window.location.href = '../index/index.html';
+        window.location.href = '../index.html';
         return;
     }
 

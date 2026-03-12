@@ -161,7 +161,7 @@ class ContactManager {
         this.reserveBtn.addEventListener('click', e => {
             e.preventDefault();
             this._showNotification('Redirigiendo a la página de citas...', 'success');
-            setTimeout(() => { window.location.href = '../index/index.html#cita'; }, 800);
+            setTimeout(() => { window.location.href = '../index.html#cita'; }, 800);
         });
     }
 
@@ -218,7 +218,7 @@ class ContactManager {
     _handleLogout() {
         if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
             window.authManager.logout();
-            window.location.href = '../index/index.html';
+            window.location.href = '../index.html';
             this._showNotification('Sesión cerrada correctamente', 'success');
             this.updateUIBasedOnAuth();
         }

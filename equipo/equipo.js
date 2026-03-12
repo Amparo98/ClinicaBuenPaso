@@ -2,10 +2,9 @@
 const profesionalesData = {
     1: {
         nombre: "Dr. Ángel Punzón Sánchez",
-        titulo: "DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA",
+        titulo: "Doble Grado en Enfermería y Podología",
         especialidad: "Podología + Enfermería",
         icon: "👨‍⚕️",
-        experiencia: "DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA",
         formacion1: "Máster en Gestión y Dirección de Centros Sanitarios",
         formacion2: null,
         clinica: "Clínica Buen Paso"
@@ -23,7 +22,7 @@ const profesionalesData = {
     3: {
         nombre: "Dra. Lucía González Moraleda",
         titulo: "DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA",
-        especialidad: "Podología + Enfermería",
+        especialidad: "Podología + Enfermería + Fisioterapia",
         icon: "👩‍⚕️",
         experiencia: "DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA",
         formacion1: "Grado en Fisioterapia",
@@ -31,25 +30,25 @@ const profesionalesData = {
         clinica: "Clínica Buen Paso"
     },
     4: {
-        nombre: "Dra. Lucia de todos los santos Gallardo Fernández",
-        titulo: "GRADO EN ENFERMERÍA",
+        nombre: "Dra. Lucía de los Santos Gallardo Fernández",
+        titulo: "GRADO EN ENFERMERÍA Y GRADO EN PSICOLOGÍA",
         especialidad: "Enfermería + Psicología",
         icon: "👩‍⚕️",
-        experiencia: "GRADO EN ENFERMERÍA",
-        formacion1: "Grado en Psicología",
-        formacion2: "Máster en Psicología General Sanitaria",
-        clinica: "Clínica Bienestar"
+        experiencia: "GRADO EN ENFERMERÍA Y GRADO EN PSICOLOGÍA",
+        formacion1: "Máster en Psicología General Sanitaria",
+        formacion2: null,
+        clinica: "Clínica Buen Paso"
     },
     5: {
         nombre: "Dra. María Sarabia Ruiz",
         titulo: "GRADO EN ENFERMERÍA",
         especialidad: "Enfermería + Nutrición",
-        icon: "👩‍⚕️",      
+        icon: "👩‍⚕️",
         experiencia: "GRADO EN ENFERMERÍA",
         formacion1: "Técnico Superior en Nutrición Humana y Dietética",
         formacion2: null,
-        clinica: "Clínica Bienestar"
-    }
+        clinica: "Clínica Buen Paso"
+    },
 };
 
 let profesionalSeleccionado = null;
@@ -199,7 +198,7 @@ class UIManager {
     _handleLogout() {
         if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
             window.authManager.logout();
-            window.location.href = '../index/index.html';
+            window.location.href = '../index.html';
             this._showNotification('Sesión cerrada correctamente', 'success');
             this.updateUIBasedOnAuth();
         }

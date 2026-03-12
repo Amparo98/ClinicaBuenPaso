@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clínica Bienestar - Consultas Médicas 24/7 Online</title>
+    <title>Clínica Buen Paso - Consultas Médicas 24/7 Online</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +15,17 @@
         <nav class="navbar">
             <div class="container">
                 <div class="logo">
-                    <h1><a href="index.html">Clínica Bienestar</a></h1>
+                    <h1><a href="index.html">Clínica Buen Paso</a></h1>
                 </div>
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link active">Inicio</a></li>
                     <li class="nav-item-gated" id="navServicios" style="display: none;">
-                        <a href="../servicios/servicios.html" class="nav-link">Servicios</a>
+                        <a href="./servicios/servicios.html" class="nav-link">Servicios</a>
                     </li>
                     <li class="nav-item-gated" id="navEquipo" style="display: none;">
-                        <a href="../equipo/equipo.html" class="nav-link">Equipo</a>
+                        <a href="./equipo/equipo.html" class="nav-link">Equipo</a>
                     </li>
-                    <li><a href="../contacto/contacto.html" class="nav-link">Contacto</a></li>
+                    <li><a href="./contacto/contacto.html" class="nav-link">Contacto</a></li>
                 </ul>
                 <div class="auth-container" id="authContainer">
                     <button class="auth-button login-btn" id="loginBtn">Iniciar Sesión</button>
@@ -93,73 +93,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Sección Hero / Inicio -->
-    <!--
-    <section id="inicio" class="hero">
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-            <div class="hero-wrapper">
-
-            <div class="hero-left">
-                <h2 class="hero-title">Clínica Bienestar</h2>
-                <p class="hero-subtitle">Cuidamos tu salud y bienestar con profesionalidad, cercanía y confianza.</p>
-            </div>
-
-            <div class="hero-right">
-                <div class="reserve-card">
-                <div class="reserve-header">
-                    <h2>Reserva tu cita</h2>
-                </div>
-
-                <button class="cita-online-btn" id="citaOnlineBtn">CITA ONLINE</button>
-
-                <p class="reserve-subtitle">Te llamamos sin compromiso</p>
-
-                <form class="reserve-form" id="reserveForm">
-                    <div class="reserve-step" id="step1">
-                    <div class="clinica-selector">
-                        <div class="clinica-input-wrapper">
-                        <input type="text" id="clinicaSelect" name="clinica" placeholder="Escoge tu clínica más cercana" readonly class="clinica-input">
-                        <span class="clinica-arrow">▼</span>
-                        </div>
-                        <div class="clinica-dropdown" id="clinicaDropdown">
-                        <div class="clinica-option" data-full="Alcobendas C/ Marqués de Valdavia, 97">Alcobendas C/ Marqués de Valdavia, 97</div>
-                        </div>
-                    </div>
-                    </div>
-
-                    <div class="reserve-step" id="step2" style="display:none;">
-                    <div class="form-group">
-                        <input type="text" id="reserveNombre" name="nombre" placeholder="Nombre y apellidos" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="tel" id="reserveTelefono" name="telefono" placeholder="Teléfono" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="reserveEmail" name="email" placeholder="Correo electrónico" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="reserveDireccion" name="direccion" placeholder="Clínica seleccionada" readonly required>
-                    </div>
-                    </div>
-
-                    <button type="submit" class="reserve-submit-btn" id="reserveSubmitBtn">TE LLAMAMOS</button>
-                </form>
-
-                <button class="clinica-back-btn" id="clinicaBackBtn" style="display:none;">← Cambiar clínica</button>
-                </div>
-            </div>
-
-            </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <span>↓</span>
-        </div>
-    </section>
-    -->
 
     <section id="inicio" class="hero hero-medical">
         <div class="hero-overlay"></div>
@@ -255,9 +188,7 @@
                                         <span class="clinica-arrow">▼</span>
                                     </div>
                                     <div class="clinica-dropdown" id="clinicaDropdown">
-                                        <div class="clinica-option" data-full="Alcobendas C/ Marqués de Valdavia, 97">Alcobendas C/ Marqués de Valdavia, 97</div>
-                                        <div class="clinica-option" data-full="Madrid Centro - Calle Principal, 123">Madrid Centro - Calle Principal, 123</div>
-                                        <div class="clinica-option" data-full="Las Rozas - Avenida Europa, 456">Las Rozas - Avenida Europa, 456</div>
+                                        <div class="clinica-option" data-full="C/del Prado, nº3, Talavera de la Reina (Toledo)">C/del Prado, nº3, Talavera de la Reina (Toledo)</div>
                                     </div>
                                 </div>
                             </div>
@@ -267,10 +198,14 @@
                                     <input type="text" id="reserveNombre" name="nombre" placeholder="Nombre y apellidos" required>
                                 </div>
                                 <div class="form-group">
-                                    <input type="tel" id="reserveTelefono" name="telefono" placeholder="Teléfono" required>
+                                    <input type="tel" id="reserveTelefono" name="telefono" placeholder="Teléfono" 
+                                        pattern="[0-9]{9}" maxlength="9" title="Ingresa un teléfono de 9 dígitos" required>
                                 </div>
+
                                 <div class="form-group">
-                                    <input type="email" id="reserveEmail" name="email" placeholder="Correo electrónico" required>
+                                    <input 
+                                        type="email" id="reserveEmail" name="email" placeholder="Correo electrónico" maxlength="100"
+                                        title="Ingresa un correo válido (ejemplo@correo.com)" required>
                                 </div>
                                 <div class="form-group">
                                     <input type="text" id="reserveDireccion" name="direccion" placeholder="Clínica seleccionada" readonly required>
@@ -384,7 +319,7 @@
     <!-- Sección de Videos de la Clínica -->
     <section class="clinic-videos">
         <div class="container">
-            <div class="section-label">DESCUBRE SANTÉ</div>
+            <div class="section-label">DESCUBRE CLINICA BUEN PASO</div>
             <h2 class="section-title">Videos de la Clínica</h2>
             <div class="videos-grid">
                 <div class="video-card">
@@ -499,14 +434,15 @@
 
     <section class="specialists-section">
         <div class="container">
-            <div class="section-label">NUESTRO EQUIPO</div>
-            <h2 class="section-title">Especialistas para tu Salud</h2>
+            <h2 class="section-title">NUESTRO EQUIPO</h2>
+            <div class="section-label">Especialistas para tu Salud</div>
+            
             <div class="specialists-grid">
                 <div class="specialist-card" data-specialist="dr-Angel">
                     <div class="specialist-image">
                         <img src="../images/Angel.png" alt="Ángel Punzón Sánchez" class="team-photo-img">
                     </div>
-                    <h4>Ángel Punzón Sánchez</h4>
+                    <h4>Dr. Ángel Punzón Sánchez</h4>
                     <p>DOBLE GRADO EN ENFERMERÍA Y PODOLOGÍA</p>
                 </div>
                 
@@ -531,7 +467,7 @@
                         <img src="../images/LuciaT.png" alt="Dra. Lucia de todos los santos Gallardo Fernández" class="team-photo-img">
                     </div>
                     <h4>Dra. Lucia de todos los santos Gallardo Fernández</h4>
-                    <p>DOBLE GRADO EN ENFERMERÍA</p>
+                    <p>GRADO EN ENFERMERÍA</p>
                 </div>
 
                 <div class="specialist-card" data-specialist="dra-mariaS">
@@ -539,7 +475,7 @@
                         <img src="../images/Maria.png" alt="Dra. María Sarabia Ruiz" class="team-photo-img">
                     </div>
                     <h4>Dra. María Sarabia Ruiz</h4>
-                    <p>DOBLE GRADO EN ENFERMERÍA</p>
+                    <p>GRADO EN ENFERMERÍA</p>
                 </div>
             </div>
         </div>
@@ -563,9 +499,6 @@
 
                 <!-- Derecha: Info -->
                 <div class="specialist-info-side">
-                    <div class="specialist-tabs">
-                        FOTO
-                    </div>
 
                     <div class="specialist-details">
                         <h2 id="specialistName">Dr. Especialista</h2>
@@ -580,51 +513,16 @@
         </div>
     </div>
 
-
-    <!-- Sección de Equipo (Restringida) 
-    <section id="equipo" class="team" style="display: none;">
-        <div class="container">
-            <h2>Nuestro Equipo</h2>
-            <div class="team-grid">
-                <div class="team-member">
-                    <div class="member-avatar">🧑🏻‍⚕️</div>
-                    <h3>Dr. Ángel Punzón</h3>
-                    <p>Doble grado en enfermería y podología</p>
-                </div>
-                <div class="team-member">
-                    <div class="member-avatar">👩🏼‍⚕️</div>
-                    <h3>Dra. Esperanza Delgado</h3>
-                    <p>Doble grado en enfermería y podología </p>
-                </div>
-                <div class="team-member">
-                    <div class="member-avatar">👩🏻‍⚕️</div>
-                    <h3>Dra. Lucía González</h3>
-                    <p>Grado en fisioterapia </p>
-                </div>
-                <div class="team-member">
-                    <div class="member-avatar">👩🏻‍⚕️</div>
-                    <h3>Dra. Lucía Gallardo </h3>
-                    <p>Grado en psicología </p>
-                </div>
-                <div class="team-member">
-                    <div class="member-avatar">👩🏻‍⚕️</div>
-                    <h3>Dra. María Sarabia </h3>
-                    <p>Grado en enfermería </p>
-                </div>
-            </div>
-        </div>
-    </section>
-    -->
     <!-- Sección de Testimonios/Reseñas -->
     <section class="testimonials-section">
         <div class="container">
-            <h2>Lo que Dicen Nuestros Pacientes</h2>
+            <h2 class="section-title">Lo que Dicen Nuestros Pacientes</h2>
             <p class="testimonials-subtitle">Miles de pacientes satisfechos confían en nosotros</p>
             
             <div class="testimonials-grid">
                 <div class="testimonial-card">
                     <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"Excelente atención. Los médicos se toman su tiempo para explicar todo. Me siento muy segura en manos del equipo de Clínica Bienestar."</p>
+                    <p class="testimonial-text">"Excelente atención. Los médicos se toman su tiempo para explicar todo. Me siento muy segura en manos del equipo de Clínica Buen Paso."</p>
                     <div class="testimonial-author">
                         <div class="author-avatar">👩‍🦰</div>
                         <div class="author-info">
@@ -696,78 +594,33 @@
             </div>
         </div>
     </section>
-
-
-    <!-- Modal de Cita -->
-    <div class="modal" id="appointmentModal">
-        <div class="modal-content">
-            <span class="close-modal" id="closeModal">&times;</span>
-            <h2>Solicitar Cita</h2>
-            <form class="appointment-form" id="appointmentForm">
-                <div class="form-group">
-                    <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombre" name="nombre" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="telefono">Teléfono</label>
-                    <input type="tel" id="telefono" name="telefono" required>
-                </div>
-                <div class="form-group">
-                    <label for="fecha">Fecha preferida</label>
-                    <input type="date" id="fecha" name="fecha" required>
-                </div>
-                <div class="form-group">
-                    <label for="especialidad">Especialidad</label>
-                    <select id="especialidad" name="especialidad" required>
-                        <option value="">Selecciona una especialidad</option>
-                        <option value="medicina-general">Medicina General</option>
-                        <option value="pediatria">Pediatría</option>
-                        <option value="cardiologia">Cardiología</option>
-                        <option value="dermatologia">Dermatología</option>
-                        <option value="traumatologia">Traumatología</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="mensaje">Mensaje (opcional)</label>
-                    <textarea id="mensaje" name="mensaje" rows="3"></textarea>
-                </div>
-                <button type="submit" class="submit-button">Enviar Solicitud</button>
-            </form>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Clínica Bienestar</h3>
+                    <h3>Clínica Buen Paso</h3>
                     <p>Tu salud es nuestra prioridad</p>
                 </div>
                 <div class="footer-section">
                     <h4>Contacto</h4>
-                    <p>📞 +34 900 123 456</p>
-                    <p>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2b42454d446b4847424542484a49424e454e585f4a59054e58">[email&#160;protected]</a></p>
+                    <p>📞 +34 624 122 944</p>
+                    <p>📧 <a href="mailto:clinicabuenpaso26@gmail.com">clinicabuenpaso26@gmail.com</a></p>
                 </div>
                 <div class="footer-section">
                     <h4>Horario</h4>
-                    <p>Lunes - Viernes: 8:00 - 20:00</p>
-                    <p>Sábados: 9:00 - 14:00</p>
+                    <p>Lunes - Viernes: 10:00 - 14:00, 17:00 - 20:00</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Clínica Bienestar. Todos los derechos reservados.</p>
+                <p>&copy; 2024 Clínica Buen Paso. Todos los derechos reservados.</p>
             </div>
         </div>
 
-        </footer>
+    </footer>
 
     <!-- JS -->
-    <script src="../auth.js" defer></script>
+    <script src="auth.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

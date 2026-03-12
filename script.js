@@ -448,31 +448,31 @@ class UIManager {
             'dr-Angel': {
                 name:  'Ángel Punzón Sánchez',
                 title: 'Doble grado en Podología y Medicina',
-                description: 'Soy el Dr. Ángel Punzón Sánchez, especialista en Medicina Estética...',
+                description: 'Soy Dr. Ángel Punzón Sánchez, profesional sanitario con el doble grado en Enfermería y Podología. Cuento además con un Máster en Gestión y Dirección de Centros Sanitarios, lo que me permite ofrecer una atención especializada y cercana a cada paciente, combinando mi experiencia clínica con una visión integral del entorno sanitario.',
                 image:       '../images/Angel.png',
             },
             'dra-esperanza': {
                 name:  'Dra. Esperanza Delgado Ruiz',
                 title: 'Doble grado en Enfermería y Podología',
-                description: 'Soy la Dra. Esperanza Delgado Ruiz, especialista en Enfermería y Podología...',
+                description: 'Soy Dra. Esperanza Delgado Ruiz, profesional sanitaria con el doble grado en Enfermería y Podología. Cuento con un Máster en Atención al Paciente Crónico y Educación para la Salud, lo que me permite acompañar a cada paciente en su proceso de manera continua, ofreciendo un cuidado personalizado y fomentando hábitos saludables que mejoren su calidad de vida.',
                 image:       '../images/Esperanza.png',
             },
             'dra-luciaG': {
-                name:  'Dra. Lucía Gallardo Fernández',
-                title: 'Enfermería',
-                description: 'Soy la Dra. Lucía Gallardo Fernández, especialista en Enfermería...',
+                name:  'Dra. Lucía Gallardo Moraleda',
+                title: 'Doble grado en Podología y Medicina',
+                description: 'Soy la Dra. Lucía González Moraleda, profesional sanitaria con el doble grado en Enfermería y Podología, y el grado en Fisioterapia. Complemento mi formación con un Máster en Podología Deportiva y Rehabilitación, lo que me permite ofrecer una atención integral enfocada en la recuperación funcional y el rendimiento físico, adaptándome a las necesidades de cada paciente tanto en el ámbito deportivo como en el rehabilitador.',
                 image:       '../images/LuciaG.png',
             },
             'dra-luciaT': {
                 name:  'Dra. Lucía de todos los santos Gallardo Fernández',
-                title: 'Enfermería',
-                description: 'Soy la Dra. Lucía de todos los santos Gallardo Fernández, especialista en Enfermería...',
+                title: 'Grado en Enfermería',
+                description: 'Soy la Dra. Lucía de los Santos Gallardo Fernández, profesional sanitaria con el Grado en Enfermería y el Grado en Psicología. Cuento además con un Máster en Psicología General Sanitaria, lo que me permite abordar la salud desde una perspectiva global, integrando el cuidado físico y el bienestar emocional para ofrecer una atención completa y humana a cada paciente.',
                 image:       '../images/LuciaT.png',
             },
             'dra-mariaS': {
                 name:  'Dra. María Sarabia Ruiz',
-                title: 'Enfermería',
-                description: 'Soy la Dra. María Sarabia Ruiz, especialista en Enfermería...',
+                title: 'Grado en Enfermería',
+                description: 'Soy la Dra. María Sarabia Ruiz, profesional sanitaria con el Grado en Enfermería y Técnico Superior en Nutrición Humana y Dietética. Esta combinación me permite ofrecer una atención integral donde el cuidado de la salud y una alimentación equilibrada van de la mano, ayudando a cada paciente a alcanzar su bienestar desde un enfoque cercano y personalizado.',
                 image:       '../images/Maria.png',
             },
         };
@@ -595,7 +595,7 @@ function irAConsultaConDatos() {
         telefono:         user.phone   ?? '',
         esConsultaGeneral: 'true',
     });
-    window.location.href = `../cita/cita.html?${params.toString()}`;
+    window.location.href = `./cita/cita.html?${params.toString()}`;
 }
 
 // ─── Inicialización ───────────────────────────────────────────────────────────

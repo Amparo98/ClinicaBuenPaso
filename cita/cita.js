@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function _handleLogout() {
     if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
         window.authManager.logout();
-        window.location.href = '../index/index.html';
+        window.location.href = '../index.html';
     }
 }
 
