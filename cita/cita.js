@@ -46,21 +46,23 @@ const serviciosData = {
 
 const ESPECIALISTAS_CITA = {
     podologia: [
-        { id: 1, name: 'Ángel Punzón Sánchez', specialty: 'Podología',            experience: '12 años', patients: '800+',  bio: 'Especialista en podología con amplia experiencia en tratamiento de problemas de pies.' },
-        { id: 2, name: 'Dra. Esperanza Delgado Ruiz',   specialty: 'Podología',            experience: '12 años', patients: '800+',  bio: 'Especialista en podología y traumatología del pie.' },
-        { id: 3, name: 'Dr. Juan Pérez',         specialty: 'Podología',            experience: '15 años', patients: '1200+', bio: 'Podólogo especializado en cirugía de pie y medicina deportiva.' },
+        { id: 1, name: 'Dr. Ángel Punzón Sánchez', specialty: 'Podología', experience: '8 años', patients: '100+',  bio: 'Nuestro profesional cuenta con 8 años de experiencia en atención sanitaria, además de su formación en gestión y dirección de centros sanitarios. Es el encargado de la coordinación y organización de la clínica.', image: '../images/Angel.png' },
+        { id: 2, name: 'Dra. Esperanza Delgado Ruiz',   specialty: 'Podología', experience: '5 años', patients: '700+',  bio: 'Enfermera y Podóloga con 5 años de experiencia, especializada en la atención y seguimiento en pacientes crónicos complejos. Además, destaca en programas de educación sanitaria y prevención de complicaciones.', image: '../images/Esperanza.png' },
+        { id: 3, name: 'Dra. Lucía González Moraleda', specialty: 'Podología + Enfermería', experience: '5 años', patients: '90+', bio: 'Enfermera, Podóloga y Fisioterapeuta con 5 años de experiencia en el ámbito sanitario. Especializada en el tratamiento de pie diabético y en la rehabilitación y mejora de pacientes con patologías crónicas y problemas en la movilidad.', image: '../images/LuciaG.png' },
+
     ],
     enfermeria: [
-        { id: 4, name: 'Dra. Esperanza Delgado Ruiz', specialty: 'Enfermería', experience: '18 años', patients: '1500+', bio: 'Enfermera especializada en cuidados integrales y medicina preventiva.' },
-        { id: 5, name: 'Dra. Lucia de todos los santos Gallardo Fernández',           specialty: 'Enfermería', experience: '18 años', patients: '1500+', bio: 'Experta en seguimiento de pacientes crónicos y educación sanitaria.' },
-        { id: 6, name: 'Dra. María Sarabia Ruiz',           specialty: 'Enfermería', experience: '10 años', patients: '900+',  bio: 'Enfermero con experiencia en cuidados intensivos y atención domiciliaria.' },
-        { id: 7, name: 'Ángel Punzón Sánchez', specialty: 'Podología',            experience: '12 años', patients: '800+',  bio: 'Especialista en podología con amplia experiencia en tratamiento de problemas de pies.' },
+        { id: 4, name: 'Dra. Esperanza Delgado Ruiz',   specialty: 'Enfermería', experience: '5 años', patients: '700+',  bio: 'Enfermera y Podóloga con 5 años de experiencia, especializada en la atención y seguimiento en pacientes crónicos complejos. Además, destaca en programas de educación sanitaria y prevención de complicaciones.', image: '../images/Esperanza.png' },
+        { id: 5, name: 'Dra. Lucia de todos los santos Gallardo Fernández', specialty: 'Enfermería', experience: '10 años', patients: '100+', bio: 'Cuenta con 10 años de experiencia en apoyo psicológico y manejo del estrés, ansiedad y adaptación del paciente a enfermedades crónicas, contribuyendo así al bienestar integral de los pacientes.', image: '../images/LuciaT.png' },
+        { id: 6, name: 'Dra. María Sarabia Ruiz', specialty: 'Enfermería', experience: '5 años', patients: '90+',  bio: 'Especialista en Nutrición Humana y Dietética con 5 años de experiencia en asesoramiento nutricional y hábitos saludables. Además, cuenta con 5 años de experiencia en el ámbito de la enfermería contribuyendo al bienestar integral de los pacientes.', image: '../images/Maria.png' },
+        { id: 7, name: 'Dr. Ángel Punzón Sánchez', specialty: 'Enfermería', experience: '8 años', patients: '100+',  bio: 'Nuestro profesional cuenta con 8 años de experiencia en atención sanitaria, además de su formación en gestión y dirección de centros sanitarios. Es el encargado de la coordinación y organización de la clínica.', image: '../images/Angel.png' },
+        { id: 8, name: 'Dra. Lucía González Moraleda', specialty: 'Podología + Enfermería', experience: '5 años', patients: '90+', bio: 'Enfermera, Podóloga y Fisioterapeuta con 5 años de experiencia en el ámbito sanitario. Especializada en el tratamiento de pie diabético y en la rehabilitación y mejora de pacientes con patologías crónicas y problemas en la movilidad.', image: '../images/LuciaG.png' },
 
     ],
     'podologia-enfermeria': [
-        { id: 1, name: 'Ángel Punzón Sánchez',         specialty: 'Podología + Enfermería', experience: '12 años', patients: '800+',  bio: 'Doble especialista en podología y enfermería.' },
-        { id: 7, name: 'Dra. Esperanza Delgado Ruiz',  specialty: 'Podología + Enfermería', experience: '18 años', patients: '1500+', bio: 'Doble especialista con amplia experiencia en atención integral.' },
-        { id: 8, name: 'Dra. Lucía González Moraleda', specialty: 'Podología + Enfermería', experience: '15 años', patients: '1000+', bio: 'Doble especialista con formación en fisioterapia y podología deportiva.' },
+        { id: 9, name: 'Dr. Ángel Punzón Sánchez', specialty: 'Podología + Enfermería', experience: '8 años', patients: '100+',  bio: 'Nuestro profesional cuenta con 8 años de experiencia en atención sanitaria, además de su formación en gestión y dirección de centros sanitarios. Es el encargado de la coordinación y organización de la clínica.', image: '../images/Angel.png' },
+        { id: 10, name: 'Dra. Esperanza Delgado Ruiz',   specialty: 'Podología + Enfermería', experience: '5 años', patients: '700+',  bio: 'Enfermera y Podóloga con 5 años de experiencia, especializada en la atención y seguimiento en pacientes crónicos complejos. Además, destaca en programas de educación sanitaria y prevención de complicaciones.', image: '../images/Esperanza.png' },
+        { id: 11, name: 'Dra. Lucía González Moraleda', specialty: 'Podología + Enfermería', experience: '5 años', patients: '90+', bio: 'Enfermera, Podóloga y Fisioterapeuta con 5 años de experiencia en el ámbito sanitario. Especializada en el tratamiento de pie diabético y en la rehabilitación y mejora de pacientes con patologías crónicas y problemas en la movilidad.', image: '../images/LuciaG.png' },
     ],
 };
 
@@ -374,6 +376,12 @@ function abrirModalFicha(index, servicio) {
     set('fichaExpFull',          esp.experience);
     set('fichaPatientsFull',     esp.patients);
     set('fichaBioFull',          esp.bio);
+
+    const fichaImagen = document.getElementById('fichaImagen');
+    if (fichaImagen) {
+        fichaImagen.src = esp.image || '../images/Angel.png';
+        fichaImagen.alt = `Foto de ${esp.name}`;
+    }
 
     modal.style.display      = 'block';
     document.body.style.overflow = 'hidden';
